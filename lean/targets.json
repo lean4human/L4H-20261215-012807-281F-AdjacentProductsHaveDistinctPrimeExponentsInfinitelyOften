@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012807-281F-AdjacentProductsHaveDistinctPrimeExponentsInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "036ddb9191d952e8e7e4a8d6c1fd2e8fc0e4369c5630c336b2e159133538fbc2",
+      "source": {
+        "revision": "f7a0cb74a2f0a57f6d349a24992e76580026e437",
+        "path": "README.md",
+        "sha256": "4c48d91fd398134292a7dfd11756c4c2f91f48bd0daaa45029bb2ed69129e926",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 28, second paragraph extending the discussion of equations (5) and (6) on printed p. 27. Take two factors and vary the offset.",
+        "prior_credit": "Paul Erdős posed the two-factor question. Thomas F. Bloom indexes it as Problem 913. The Formal Conjectures Authors give a Lean statement and prove a conditional implication from the minus-one prime-value conjecture."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $m$ for which the exponents in the prime factorization of $m(m+1)$ are pairwise distinct?",
+          "title": "Erdős Problem 913 on distinct prime exponents in products of adjacent integers",
+          "value": "The target asks for infinitely many adjacent products and compares only the multiplicities of primes that actually divide each product."
+        },
+        "zh": {
+          "statement": "是否有无穷多个正整数 $m$，使得 $m(m+1)$ 的素因子分解中各指数两两不同？",
+          "title": "埃尔德什第 913 题关于相邻整数乘积的素因子指数两两不同",
+          "value": "这一命题要求构造无穷多对相邻正整数，并只比较实际整除乘积的素数的指数。"
+        }
+      }
+    }
+  }
 }
