@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "infinitely many positive integers $m$",
+      "id": "positive-endpoints",
+      "lean_fragment": "{m : ℕ | 0 < m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m(m+1)$",
+      "id": "two-consecutive-factors",
+      "lean_fragment": "(m * (m + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with distinct primes $p_i$ and positive exponents $a_i$",
+      "id": "support-of-the-factorization",
+      "lean_fragment": "(m * (m + 1)).factorization (m * (m + 1)).primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition is $a_i\\ne a_j$ whenever $i\\ne j$.",
+      "id": "pairwise-distinct-exponents",
+      "lean_fragment": "Set.InjOn (m * (m + 1)).factorization (m * (m + 1)).primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many positive integers $m$ for which the exponents in the prime factorization of $m(m+1)$ are pairwise distinct?",
+      "id": "infinitely-many-lower-endpoints",
+      "lean_fragment": "({m : ℕ | 0 < m ∧\n  Set.InjOn (m * (m + 1)).factorization (m * (m + 1)).primeFactors} : Set ℕ).Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71e730c7ba5f5ba3c05976a4fc8dc8e2fdd3a9b8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the original yes-or-no question using injectivity of prime multiplicity on the primes dividing each adjacent product. Its infinitude condition ranges over the positive lower endpoints.",
+      "credit": "Paul Erdős posed the two-factor question in Miscellaneous Problems in Number Theory, printed page 28. Thomas F. Bloom indexes it as Erdős Problem 913. The Formal Conjectures Authors give its Lean statement and derive it conditionally from the prime-value conjecture that uses subtraction by one.",
+      "motivation": "Every product of two consecutive positive integers has an even factor. Erdős asks whether infinitely many such products have different multiplicities for every pair of prime divisors, including odd primes.",
+      "statement": "Are there infinitely many positive integers $m$ for which the exponents in the prime factorization of $m(m+1)$ are pairwise distinct?",
+      "title": "Erdős Problem 913 on distinct prime exponents in products of adjacent integers"
+    },
+    "zh": {
+      "contribution": "冻结命题以素因子集合上的指数函数单射刻画两两不同，并对满足条件的正整数下端点要求无穷性。",
+      "credit": "保罗·埃尔德什在《数论杂题》印刷第 28 页提出两因子主问。托马斯·布卢姆将其编为第 913 题。Formal Conjectures 作者给出主问的 Lean 表述，并用减一版素数值猜想推出主问的条件结论。",
+      "motivation": "两个相邻正整数中必有一个是偶数。埃尔德什问，是否有无穷多组这样的整数，使乘积中包括奇素因子在内的所有素因子的指数两两不同。",
+      "statement": "是否有无穷多个正整数 $m$，使得 $m(m+1)$ 的素因子分解中各指数两两不同？",
+      "title": "埃尔德什第 913 题关于相邻整数乘积的素因子指数两两不同"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012807-281F-AdjacentProductsHaveDistinctPrimeExponentsInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "m=0 由正性条件排除。m=1 的乘积是 2，单个素因子的指数满足单射。固定上游主问省略正性条件，添删 0 至多改动一个集合元素。",
+    "correspondence": {
+      "conclusion": "冻结命题断言所有满足指数两两不同的正整数 m 构成无穷集。每个 m 唯一确定相邻对，乘积 m(m+1) 也随 m 严格递增。",
+      "correspondence": "式（6）全异等价于任意两个不同的实际素因子有不同乘重；对所有实际素因子，这又等价于 factorization 在 primeFactors 上单射。下端点平移和至多一个边界点的取舍保留无穷性，故等价双向成立。",
+      "definitions": "式（5）用 p_i、q_j 分列不超过块长和超过块长的素因子，式（6）合并两类指数。Lean 的 primeFactors 枚举实际素因子，factorization 给出该素数的乘重。",
+      "hypotheses": "固定两项，令 m=x+1。以 m 为正整数下端点使 m+1 也为正。即使把原偏移量限定为正整数，差异也仅是 m=1，对无穷性无影响。",
+      "reviewer": "site-review-Si91jVMKpG9OhoJquQxTbZLNXH9j5mOwSSil1cSgQR4",
+      "scope": "本条来源审核覆盖 E913 主问。第 28 页加一断言和 E913 索引减一段提供独立的素数值及条件构造背景。固定 Lean 条件定理以减一素数值的无穷性为前提。",
+      "source_statement": "Er82c 印刷第 28 页第二段固定 n=2，询问式（6）的指数是否对无穷多个偏移量全异。原句写作 values of n，由印刷第 27 页式（5）的变量职责及 E913 索引首句确定所变的是 x。"
+    },
+    "dependencies": "冻结 Target.lean 第 1 行导入 Mathlib，第 3–6 行只定义闭合命题。数学对应依赖自然数唯一分解和集合无穷性在删去有限集时保持。本次静态审查未运行 Lean 或 Lake，也未取得内核验证回执。",
+    "domains": "m 属于 ℕ 且 m>0，所比较的素数也属于 ℕ，并限定在正整数乘积的实际素因子中。结论的集合元素是 m。",
+    "nonvacuity": "m=3 给出 12=2²·3，指数 2、1 两两不同。m=2 给出 6=2·3，指数 1、1 相同，说明单射条件区分实际例子。",
+    "preparer": "site-publication-71e730c7ba5f5ba3c05976a4fc8dc8e2fdd3a9b8",
+    "reviewer": "site-review-Si91jVMKpG9OhoJquQxTbZLNXH9j5mOwSSil1cSgQR4",
+    "source_sha256": "7080c8fff8a3fbe676f31f2621e0d594ddd164171dee9f9ccc22bb3bfe533a9a",
+    "target_digest": "036ddb9191d952e8e7e4a8d6c1fd2e8fc0e4369c5630c336b2e159133538fbc2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 28, second paragraph extending the discussion of equations (5) and (6) on printed p. 27. Take two factors and vary the offset.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the two-factor question. Thomas F. Bloom indexes it as Problem 913. The Formal Conjectures Authors give a Lean statement and prove a conditional implication from the minus-one prime-value conjecture.",
+    "revision": "71e730c7ba5f5ba3c05976a4fc8dc8e2fdd3a9b8",
+    "sha256": "7080c8fff8a3fbe676f31f2621e0d594ddd164171dee9f9ccc22bb3bfe533a9a"
+  },
+  "source_digest": "7080c8fff8a3fbe676f31f2621e0d594ddd164171dee9f9ccc22bb3bfe533a9a",
+  "sources": {
+    "README.md": {
+      "sha256": "7080c8fff8a3fbe676f31f2621e0d594ddd164171dee9f9ccc22bb3bfe533a9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n({m : ℕ | 0 < m ∧\n  Set.InjOn (m * (m + 1)).factorization (m * (m + 1)).primeFactors} : Set ℕ).Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "036ddb9191d952e8e7e4a8d6c1fd2e8fc0e4369c5630c336b2e159133538fbc2"
+  },
+  "target_id": "proposition"
+}

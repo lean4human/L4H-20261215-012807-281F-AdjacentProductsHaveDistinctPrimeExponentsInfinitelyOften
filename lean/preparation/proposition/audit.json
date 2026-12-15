@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若原偏移量按 x≥1 读，候选范围是 m≥2，增加 m=1 保持无穷性。",
+      "clause": "positive-endpoints",
+      "conclusion": "冻结稿的正整数范围与 Lean 的自然数类型和 0<m 谓词相符。",
+      "definitions": "m=x+1 是式（5）中固定两项时的左端点，m+1=x+2 是右端点。",
+      "dependencies": "依赖自然数的正性、加一的保序性和添加有限集合保持无穷性，无额外素数前提。",
+      "hypotheses": "显式要求 0<m，所以两端均为正且 m(m+1) 至少为 2。",
+      "nonvacuity": "m=1 和 m=3 都属于正端点定义域，前者给出乘积 2，后者给出 12。",
+      "quantifiers": "候选集在自然数的所有正下端点 m 中筛选，每个 m 对应一组相邻正整数。",
+      "scope_and_credit": "冻结稿第 5、31 行和 Target.lean 第 4 行对应 Erdős 印刷第 27 页式（5）与第 28 页主问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小正端点 m=1 得 1·2=2，乘积仍有通常的正整数素因子分解。",
+      "clause": "two-consecutive-factors",
+      "conclusion": "相同的自然数乘积供 Lean 的 factorization 和 primeFactors 两个操作使用。",
+      "definitions": "式（5）左侧取 n=2 得 (x+1)(x+2)，以 m=x+1 改写成 m(m+1)。",
+      "dependencies": "依赖式（5）乘积的下标从 1 到 n 及简单换元，无需更长的连续乘积。",
+      "hypotheses": "两项均取自同一偏移量，右端点比左端点恰大一，端点均为正整数。",
+      "nonvacuity": "m=3 对应相邻端点 3、4 及乘积 12，直接符合两因子定义。",
+      "quantifiers": "对每一个候选偏移量固定取两个相邻因子，块长 n 在原问中固定为 2。",
+      "scope_and_credit": "冻结稿第 5、13、31、35 行和 Target.lean 第 5 行顺着 Erdős 式（5）取两项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两项情形中 2 必出现。未整除乘积的素数有零乘重，位于实际素因子集合之外。",
+      "clause": "support-of-the-factorization",
+      "conclusion": "式（6）的两类指数在 Lean 中均被比较，实际素因子中没有遗漏。",
+      "definitions": "式（5）的 p_i 与 q_j 按是否超过块长分组，factorization 把每个素数映到其乘重。",
+      "dependencies": "依赖正整数的唯一分解，以及 Mathlib 的 factorization 与 primeFactors 的数学含义。",
+      "hypotheses": "乘积为正，标准分解的底数互异且各指数为正，primeFactors 正好给出这些底数。",
+      "nonvacuity": "12 的支持是 {2,3}，两个乘重 2、1 分属不超过块长和超过块长的两组。",
+      "quantifiers": "对每个选定乘积，比较域包含所有实际整除该乘积的素数。",
+      "scope_and_credit": "冻结稿第 13、35 行和 Target.lean 第 5 行对应 Erdős 式（5）、（6）的两类素因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只有一个实际素因子时单射条件成立。出现两个指数同为 1 的实际素因子时失败。",
+      "clause": "pairwise-distinct-exponents",
+      "conclusion": "题面的 a_i≠a_j 与乘重函数在 primeFactors 上的单射性完全等价。",
+      "definitions": "Set.InjOn 表示集合内任意两点若函数值相等则两点相同，等价于不同点的值不同。",
+      "dependencies": "依赖单射在指定集合上的定义和标准分解的素数、索引一一对应。",
+      "hypotheses": "标准分解中底数互异，所以对不同索引 i、j 作比较等价于比较不同素数。",
+      "nonvacuity": "m=3 时指数为 2 和 1，满足条件。m=2 时指数均为 1，不满足条件。",
+      "quantifiers": "在同一个乘积的实际素因子集合内，对任意一对不同素数都要求乘重不同。",
+      "scope_and_credit": "冻结稿第 13、35 行和 Target.lean 第 5 行落实 Erdős 印刷第 28 页 all distinct 的条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平移 x↦x+1 为单射，补去 m=1 或旧上游目标允许的 m=0 均保留无穷性。",
+      "clause": "infinitely-many-lower-endpoints",
+      "conclusion": "冻结命题的成立或不成立分别回答原问的肯定或否定，不需另选指数模式。",
+      "definitions": "Set.Infinite 作用于下端点 m 组成的集合。下端点对相邻对及乘积均有唯一对应。",
+      "dependencies": "依赖 ℕ 上的集合无穷性及严格递增的乘积。固定上游减一条件定理额外要求素数值集合无穷。",
+      "hypotheses": "块长固定为二，正性和单射性在集合谓词中共同约束每个元素。",
+      "nonvacuity": "小端点给出正反实例，无穷性仍须在任意大端点处有新的合格例子。",
+      "quantifiers": "外层要求符合条件的正整数 m 有无穷多个，内层在每个 m 的分解中比较全部素因子。",
+      "scope_and_credit": "冻结稿第 5、31 行和 Target.lean 第 4–5 行对准 Erdős 印刷第 28 页主问与 Bloom 的 E913 首问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3601c59fce9832ea88a6add9750a24a36fef5bd93152ff363bb67cb5482024dc",
+  "repository": "lean4human/L4H-20261215-012807-281F-AdjacentProductsHaveDistinctPrimeExponentsInfinitelyOften",
+  "reviewer_operation": "site-review-Si91jVMKpG9OhoJquQxTbZLNXH9j5mOwSSil1cSgQR4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er82c 印刷第 27 页式（5）固定 n 为连续因子数并以 x 为偏移量，式（6）列出 p_i 与 q_j 两类指数。印刷第 28 页第二段先固定 n=2，原句随后写 values of n，此处按式（5）和现行 E913 首问理解为变化的 x。由 m=x+1 得 m(m+1)，正偏移量约定至多影响 m=1。自然数唯一分解把式（6）的每一个正指数对应到 primeFactors 中的一个素数，Set.InjOn 等价于任意两个不同素因子的指数不同，集合 Infinite 保留原问无穷量词。证明该闭合命题给出肯定答案，否证给出否定答案。原刊随后加一断言仅 p=3 成立，索引的减一断言和固定上游的条件定理没有决定该无穷性。核对位置为冻结 README 第 5、9、13、17–21、27、31、35、39 行及 Target.lean 第 3–6 行。",
+  "source_digest": "7080c8fff8a3fbe676f31f2621e0d594ddd164171dee9f9ccc22bb3bfe533a9a",
+  "target_id": "proposition"
+}
